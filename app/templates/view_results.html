@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Election Results - {{ election.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4 text-center">Results for "{{ election.title }}"</h2>
+
+        {% if votes %}
+            <div class="list-group mb-4">
+                {% for candidate, vote_list in votes.items() %}
+                    <div class="list-group-item">
+                        <h5>{{ candidate }} <span class="badge bg-primary float-end">{{ vote_list|length }} votes</span></h5>
+                        <ul class="mt-2">
+                            {% for encrypted in vote_list %}
+                                <li>{{ encrypted }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center">No votes cast yet.</p>
+        {% endif %}
+
+        <div class="text-center">
+            <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-secondary">Back to Admin Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
