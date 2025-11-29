@@ -3,10 +3,13 @@
 
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h3 class="card-title mb-4 text-center">Login</h3>
+    <div class="col-md-5 col-lg-4">
+        <div class="card">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div class="text-center mb-4">
+                    <h2 class="mb-2">Welcome Back</h2>
+                    <p class="text-muted">Sign in to your account to continue</p>
+                </div>
 
                 <form method="POST">
                     {{ form.hidden_tag() }}
@@ -21,19 +24,26 @@
                         {{ form.password(class="form-control", placeholder="Enter your password") }}
                     </div>
 
-                    <div class="form-check mb-3">
+                    <div class="form-check mb-4">
                         {{ form.remember(class="form-check-input") }}
                         {{ form.remember.label(class="form-check-label") }}
                     </div>
 
-                    <div class="d-grid">
-                        {{ form.submit(class="btn btn-primary") }}
-                    </div>
+                <div class="d-grid mb-3">
+                    {{ form.submit(class="btn btn-primary btn-lg") }}
+                </div>
                 </form>
 
-                <p class="mt-3 text-center">
-                    Don't have an account? <a href="{{ url_for('main.register') }}">Register here</a>
-                </p>
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('main.reset_password_request') }}" style="color: var(--accent-blue);">Forgot your password?</a>
+                </div>
+
+                <div class="text-center mt-3">
+                    <p class="text-muted mb-0">
+                        Don't have an account? 
+                        <a href="{{ url_for('main.register') }}" style="color: var(--accent-teal); font-weight: 500;">Register here</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>

@@ -3,38 +3,57 @@
 
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <h2 class="mb-4 text-center">Register</h2>
-        <form method="POST">
-            {{ form.hidden_tag() }}
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div class="text-center mb-4">
+                    <h2 class="mb-2">Create Account</h2>
+                    <p class="text-muted">Join the secure voting system</p>
+                </div>
 
-            <div class="mb-3">
-                {{ form.username.label(class="form-label") }}
-                {{ form.username(class="form-control") }}
-            </div>
+                <form method="POST">
+                    {{ form.hidden_tag() }}
 
-            <div class="mb-3">
-                {{ form.password.label(class="form-label") }}
-                {{ form.password(class="form-control") }}
-            </div>
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label") }}
+                        {{ form.username(class="form-control", placeholder="Choose a username") }}
+                    </div>
 
-            <div class="mb-3">
-                {{ form.confirm_password.label(class="form-label") }}
-                {{ form.confirm_password(class="form-control") }}
-            </div>
-            <div class="mb-3">
-    {{ form.role.label(class="form-label") }}
-    {{ form.role(class="form-select") }}
-</div>
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label") }}
+                        {{ form.email(class="form-control", placeholder="Enter your email address", type="email") }}
+                        <small class="text-muted">Required for account verification and password reset</small>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label") }}
+                        {{ form.password(class="form-control", placeholder="Create a strong password") }}
+                        <small class="text-muted">Minimum 8 characters with uppercase, lowercase, and digit</small>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.confirm_password.label(class="form-label") }}
+                        {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form.role.label(class="form-label") }}
+                        {{ form.role(class="form-select") }}
+                    </div>
     
-            <div class="mb-3 text-center">
-                {{ form.submit(class="btn btn-success w-50") }}
-            </div>
-        </form>
+                    <div class="d-grid mb-3">
+                        {{ form.submit(class="btn btn-success btn-lg") }}
+                    </div>
+                </form>
 
-        <p class="text-center">
-            Already have an account? <a href="{{ url_for('main.login') }}">Login here</a>
-        </p>
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-0">
+                        Already have an account? 
+                        <a href="{{ url_for('main.login') }}" style="color: var(--accent-teal); font-weight: 500;">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

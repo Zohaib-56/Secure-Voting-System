@@ -23,13 +23,9 @@
                 {{ form.end_time.label(class="form-label") }}
                 {{ form.end_time(class="form-control") }}
             </div>
-            <div class="mb-3 form-check">
-                {{ form.is_active(class="form-check-input") }}
-                {{ form.is_active.label(class="form-check-label") }}
-            </div>
             <div class="text-center">
                 {{ form.submit(class="btn btn-success") }}
-                <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Cancel</a>
+                <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>

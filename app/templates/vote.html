@@ -3,40 +3,56 @@
 
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-8">
-        <h2 class="mb-4 text-center">Vote: {{ election.title }}</h2>
-        <p class="text-center">{{ election.description }}</p>
-
-        <!-- Flash messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert alert-{{ 'success' if category=='success' else 'danger' }} alert-dismissible fade show" role="alert">
-                  {{ message }}
-                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-              </div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
-
-        <form method="POST">
-            <div class="list-group mb-3">
-                {% for candidate in candidates %}
-                    <label class="list-group-item list-group-item-action d-flex align-items-center">
-                        <input type="radio" name="candidate" value="{{ candidate.id }}" class="form-check-input me-2" required>
-                        <span>{{ candidate.name }}</span>
-                    </label>
-                {% endfor %}
+    <div class="col-md-8 col-lg-7">
+        <div class="card mb-4">
+            <div class="card-body text-center">
+                <h2 class="mb-2" style="color: var(--accent-teal);">{{ election.title }}</h2>
+                {% if election.description %}
+                <p class="text-muted mb-0">{{ election.description }}</p>
+                {% endif %}
             </div>
+        </div>
 
-            <div class="text-center">
-                <button type="submit" class="btn btn-success btn-lg">Cast Vote</button>
+        <div class="card">
+            <div class="card-body" style="padding: 2rem;">
+                <h4 class="mb-4">Select Your Candidate</h4>
+                
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-4">
+                        {% for candidate in candidates %}
+                        <label class="list-group-item list-group-item-action d-flex align-items-center mb-2" 
+                               style="cursor: pointer; border-radius: var(--radius-md);">
+                            <input type="radio" 
+                                   name="candidate" 
+                                   value="{{ candidate.id }}" 
+                                   class="form-check-input me-3" 
+                                   required
+                                   style="width: 20px; height: 20px;">
+                            <div class="flex-grow-1">
+                                <strong style="font-size: 1.1rem;">{{ candidate.name }}</strong>
+                                {% if candidate.position %}
+                                <br><small class="text-muted">{{ candidate.position }}</small>
+                                {% endif %}
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; margin-right: 8px; vertical-align: middle;">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Cast Vote
+                        </button>
+                        <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">
+                            Back to Dashboard
+                        </a>
+                    </div>
+                </form>
             </div>
-        </form>
-
-        <p class="text-center mt-3">
-            <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
-        </p>
+        </div>
     </div>
 </div>
 {% endblock %}

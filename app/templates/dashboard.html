@@ -2,37 +2,67 @@
 {% block title %}Voter Dashboard{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-10">
-        <h2 class="mb-4 text-center">Voter Dashboard</h2>
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">Active Elections</h2>
+                <p class="text-muted mb-0">Cast your vote in the elections below</p>
+            </div>
+        </div>
 
         {% if elections %}
-            <div class="list-group">
+            <div class="row g-4">
                 {% for election in elections %}
-                    <div class="list-group-item d-flex justify-content-between align-items-center">
-                        <div>
-                            <h5>{{ election.title }}</h5>
-                            <p>{{ election.description }}</p>
-                            <small>
-                                Voting Period: {{ election.start_time.strftime('%Y-%m-%d %H:%M') }} 
-                                to {{ election.end_time.strftime('%Y-%m-%d %H:%M') }}
-                            </small>
-                        </div>
-                        <div>
-                            {% if election.id in voted_election_ids %}
-                                <span class="badge bg-success">Already Voted</span>
-                                <a href="{{ url_for('main.view_results', election_id=election.id) }}" class="btn btn-info btn-sm ms-2">
-                                    View Results
-                                </a>
-                            {% else %}
-                                <a href="{{ url_for('main.vote', election_id=election.id) }}" class="btn btn-primary">Vote Now</a>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card" style="height: 100%;">
+                        <div class="card-body" style="display: flex; flex-direction: column;">
+                            <h5 class="mb-3" style="color: var(--accent-teal);">{{ election.title }}</h5>
+                            
+                            {% if election.description %}
+                            <p class="text-muted mb-3" style="flex-grow: 1;">{{ election.description }}</p>
                             {% endif %}
+                            
+                            <div class="mb-3">
+                                <small class="text-muted d-block mb-1">
+                                    <strong>Start:</strong> {{ election.start_time.strftime('%Y-%m-%d %H:%M') }}
+                                </small>
+                                <small class="text-muted d-block">
+                                    <strong>End:</strong> {{ election.end_time.strftime('%Y-%m-%d %H:%M') }}
+                                </small>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                {% if election.id in voted_election_ids %}
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="badge bg-success">✓ Already Voted</span>
+                                    </div>
+                                    <a href="{{ url_for('main.view_results', election_id=election.id) }}" 
+                                       class="btn btn-info w-100">
+                                        View Results
+                                    </a>
+                                {% else %}
+                                    <a href="{{ url_for('main.vote', election_id=election.id) }}" 
+                                       class="btn btn-primary w-100">
+                                        Vote Now
+                                    </a>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
+                </div>
                 {% endfor %}
             </div>
         {% else %}
-            <p class="text-center">No active elections at the moment.</p>
+            <div class="card text-center" style="padding: 3rem;">
+                <div class="card-body">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 1rem; opacity: 0.5;">
+                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h4 class="mb-2">No Active Elections</h4>
+                    <p class="text-muted mb-0">There are no active elections at the moment. Check back later!</p>
+                </div>
+            </div>
         {% endif %}
     </div>
 </div>

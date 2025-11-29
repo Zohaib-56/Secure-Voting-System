@@ -3,28 +3,76 @@
 
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-8">
-        <h2 class="mb-4 text-center">Results for "{{ election.title }}"</h2>
+    <div class="col-md-10">
+        <div class="mb-4 text-center">
+            <h2 class="mb-2" style="color: var(--accent-teal);">{{ election.title }}</h2>
+            <p class="text-muted">Election Results</p>
+        </div>
 
-        {% if votes %}
-            <div class="list-group mb-4">
-                {% for candidate, vote_list in votes.items() %}
-                    <div class="list-group-item">
-                        <h5>{{ candidate }} <span class="badge bg-primary float-end">{{ vote_list|length }} votes</span></h5>
-                        <ul class="mt-2">
-                            {% for encrypted in vote_list %}
-                                <li>{{ encrypted }}</li>
-                            {% endfor %}
-                        </ul>
+        {% if vote_counts %}
+            <div class="card mb-4">
+                <div class="card-body" style="padding: 2rem;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0">Results</h4>
+                        <div class="text-end">
+                            <div class="text-muted" style="font-size: 0.875rem;">Total Votes</div>
+                            <div style="font-size: 1.5rem; font-weight: 600; color: var(--accent-teal);">{{ total_votes }}</div>
+                        </div>
                     </div>
-                {% endfor %}
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="padding: 1rem;">Candidate</th>
+                                    <th class="text-center" style="padding: 1rem;">Votes</th>
+                                    <th class="text-center" style="padding: 1rem;">Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for candidate_name, vote_count in vote_counts.items() %}
+                                <tr>
+                                    <td style="padding: 1.25rem;">
+                                        <strong style="font-size: 1.1rem;">{{ candidate_name }}</strong>
+                                    </td>
+                                    <td class="text-center" style="padding: 1.25rem;">
+                                        <span class="badge bg-primary" style="font-size: 1rem; padding: 0.5rem 1rem;">{{ vote_count }}</span>
+                                    </td>
+                                    <td class="text-center" style="padding: 1.25rem;">
+                                        {% if total_votes > 0 %}
+                                            <strong style="font-size: 1.1rem; color: var(--accent-teal);">
+                                                {{ "%.1f"|format((vote_count / total_votes * 100)) }}%
+                                            </strong>
+                                        {% else %}
+                                            <span class="text-muted">0.0%</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         {% else %}
-            <p class="text-center">No votes cast yet.</p>
+            <div class="card text-center" style="padding: 3rem;">
+                <div class="card-body">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 1rem; opacity: 0.5;">
+                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h4 class="mb-2">No Votes Cast Yet</h4>
+                    <p class="text-muted mb-0">Results will appear here once voting begins.</p>
+                </div>
+            </div>
         {% endif %}
 
         <div class="text-center">
-            <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-secondary">Back to Admin Dashboard</a>
+            <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; margin-right: 8px; vertical-align: middle;">
+                    <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back to Admin Dashboard
+            </a>
         </div>
     </div>
 </div>

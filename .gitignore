@@ -34,3 +34,29 @@ htmlcov/
 
 # Pytest cache
 .pytest_cache/
+
+.env.*
+.python-version
+build/
+dist/
+.eggs/
+*.egg
+pip-wheel-metadata/
+*.sqlite
+*.bak
+*.tmp
+*.temp
+*.swp
+*.swo
+.mypy_cache/
+.ruff_cache/
+.cache/
+coverage.xml
+.coverage.*
+reports/
+Thumbs.db
+.DS_Store
+*.code-workspace
+*.crt
+*.pem
+*.key

@@ -20,7 +20,7 @@
                     {% for log in logs %}
                     <tr>
                         <th scope="row">{{ loop.index }}</th>
-                        <td>{{ log.user.username }}</td>
+                        <td>{{ log.user.username if log.user else 'System' }}</td>
                         <td>{{ log.action }}</td>
                         <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
                     </tr>
